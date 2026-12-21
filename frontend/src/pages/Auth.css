@@ -1,0 +1,251 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(120deg, #fff3e9, #fffaf5);
+  padding: 25px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px #00000010;
+}
+
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e85d26;
+  margin-bottom: 30px;
+}
+
+.auth-card h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.auth-card > p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.auth-card form label {
+  display: block;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+
+.auth-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 12px;
+  color: #e85d26;
+}
+
+.auth-input input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  background: #e85d26;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 25px;
+  color: #777;
+}
+
+.auth-switch a {
+  color: #e85d26;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-home {
+  display: block;
+  text-align: center;
+  margin-top: 20px;
+  color: #777;
+  text-decoration: none;
+}
+
+
+.orders-card {
+  max-width: 650px;
+  width: 100%;
+}
+
+.empty-orders {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.empty-orders svg {
+  color: #e85d26;
+  margin-bottom: 12px;
+}
+
+.empty-orders p {
+  color: #777;
+  margin: 12px 0 20px;
+}
+
+.order-link {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.orders-list {
+  margin-top: 25px;
+}
+
+.order-item {
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 18px;
+  background: #fff;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.order-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #333;
+}
+
+.order-status {
+  background: #e4f7e9;
+  color: #218838;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.order-foods {
+  background: #fff8f3;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.order-total {
+  text-align: right;
+  font-size: 18px;
+  font-weight: bold;
+  color: #e85d26;
+  margin-top: 15px;
+}
+
+
+/* White input fields with black text */
+.auth-input {
+  background-color: #ffffff !important;
+  color: #222222 !important;
+  border: 1px solid #d5d5d5 !important;
+}
+
+/* Placeholder text */
+.auth-input::placeholder {
+  color: #888888 !important;
+  opacity: 1;
+}
+
+/* Focused input fields */
+.auth-input:focus {
+  background-color: #ffffff !important;
+  color: #222222 !important;
+  border-color: #e85d26 !important;
+  outline: none;
+}
+
+/* Dropdown options */
+.auth-input option {
+  background-color: #ffffff;
+  color: #222222;
+}
+
+/* Text inside textareas */
+textarea.auth-input {
+  background-color: #ffffff !important;
+  color: #222222 !important;
+}
+
+/* Fix black background in Login and Signup fields */
+.auth-input,
+.auth-input input,
+.auth-input select,
+.auth-input textarea {
+  background: #ffffff !important;
+  color: #222222 !important;
+  box-sizing: border-box;
+}
+
+/* Input placeholder */
+.auth-input input::placeholder,
+.auth-input textarea::placeholder {
+  color: #888888 !important;
+  opacity: 1;
+}
+
+/* Browser autofill black/dark background fix */
+.auth-input input:-webkit-autofill,
+.auth-input input:-webkit-autofill:hover,
+.auth-input input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #222222 !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+}
+
+.cancel-order-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 10px 16px;
+  background: #fff0f0;
+  color: #d93025;
+  border: 1px solid #d93025;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cancel-order-btn:hover {
+  background: #d93025;
+  color: white;
+}
+
+.cancelled-status {
+  background: #ffe0e0;
+  color: #d93025;
+}

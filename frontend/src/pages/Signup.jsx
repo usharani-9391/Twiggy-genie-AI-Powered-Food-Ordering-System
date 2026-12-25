@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Utensils, User, Mail, Lock } from "lucide-react";
+import { apiFetch } from "../api";
 import "./Auth.css";
 
 function Signup() {
@@ -12,56 +13,53 @@ function Signup() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSignup = (event) => {
+  const handleSignup = async (event) => {
     event.preventDefault();
     setError("");
 
-    // Check password length
-    if (password.length < 6) {
-      setError("Password must contain at least 6 characters.");
+    if (password.length < 8) {
+      setError("Password must contain at least 8 characters.");
       return;
     }
 
-    // Check password confirmation
     if (password !== confirmPassword) {
       setError("Passwords do not match!");
       return;
     }
 
-    // Get existing users
-    const users = JSON.parse(
-      localStorage.getItem("users") || "[]"
-    );
+    setSubmitting(true);
+    try {
+      const response = await apiFetch("/auth/signup", {
+        method: "POST",
+        authenticated: false,
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          password,
+        }),
+      });
 
-    // Check duplicate email
-    const existingUser = users.find(
-      (user) =>
-        user.email.toLowerCase() === email.trim().toLowerCase()
-    );
+      if (!response.ok) {
+        setError(
+          response.status === 409
+            ? "This email is already registered. Please log in."
+            : response.status === 422
+              ? "Please check your details and try again."
+              : "Unable to create your account right now. Please try again.",
+        );
+        return;
+      }
 
-    if (existingUser) {
-      setError("This email is already registered. Please login.");
-      return;
+      navigate("/login", {
+        state: { message: "Account created. Please log in." },
+      });
+    } catch {
+      setError("Unable to connect to Twiggy Genie. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
-
-    // Create new user
-    const newUser = {
-      id: Date.now(),
-      name: name.trim(),
-      email: email.trim().toLowerCase(),
-      password: password,
-    };
-
-    // Save user
-    localStorage.setItem(
-      "users",
-      JSON.stringify([...users, newUser])
-    );
-
-    alert("Account created successfully! Please login.");
-
-    navigate("/login");
   };
 
   return (
@@ -87,6 +85,7 @@ function Signup() {
               placeholder="Enter your name"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              maxLength={100}
               required
             />
           </div>
@@ -101,6 +100,7 @@ function Signup() {
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              maxLength={150}
               required
             />
           </div>
@@ -115,7 +115,8 @@ function Signup() {
               placeholder="Create a password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              minLength={6}
+              minLength={8}
+              maxLength={128}
               required
             />
           </div>
@@ -137,13 +138,13 @@ function Signup() {
           </div>
 
           {error && (
-            <p style={{ color: "red", marginTop: "10px" }}>
+            <p role="alert" style={{ color: "red", marginTop: "10px" }}>
               {error}
             </p>
           )}
 
-          <button type="submit" className="auth-submit">
-            Create Account
+          <button type="submit" className="auth-submit" disabled={submitting}>
+            {submitting ? "Creating account..." : "Create Account"}
           </button>
         </form>
 

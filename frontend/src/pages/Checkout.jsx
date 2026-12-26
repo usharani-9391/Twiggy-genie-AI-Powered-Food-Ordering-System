@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ShoppingBag } from "lucide-react";
 import { apiFetch } from "../api";
+import { clearAuthState } from "../auth";
 import "./Auth.css";
 
 function getCurrentUserId() {
@@ -110,8 +111,7 @@ function Checkout() {
         );
 
         if (response.status === 401) {
-          localStorage.removeItem("access_token");
-          localStorage.removeItem("currentUser");
+          clearAuthState();
           setAuthRequired(true);
           return;
         }
@@ -159,8 +159,7 @@ function Checkout() {
 
     const userId = getCurrentUserId();
     if (!userId || !localStorage.getItem("access_token")) {
-      localStorage.removeItem("access_token");
-      localStorage.removeItem("currentUser");
+      clearAuthState();
       setAuthRequired(true);
       setSubmitting(false);
       return;
@@ -174,8 +173,7 @@ function Checkout() {
         );
 
         if (response.status === 401) {
-          localStorage.removeItem("access_token");
-          localStorage.removeItem("currentUser");
+          clearAuthState();
           setAuthRequired(true);
           return;
         }
@@ -216,8 +214,7 @@ function Checkout() {
       });
 
       if (response.status === 401) {
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("currentUser");
+        clearAuthState();
         setAuthRequired(true);
         return;
       }

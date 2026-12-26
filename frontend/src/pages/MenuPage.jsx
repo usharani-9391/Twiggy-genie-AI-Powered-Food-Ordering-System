@@ -13,20 +13,10 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { apiFetch } from "../api";
+import { clearAuthState } from "../auth";
+import FoodImage from "../components/FoodImage";
+import SiteHeader from "../components/SiteHeader";
 import "./Menu.css";
-
-const menuHeroFallback =
-  "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=85";
-
-function restaurantImage(restaurant) {
-  return (
-    restaurant?.image_url ||
-    restaurant?.image ||
-    restaurant?.photo_url ||
-    restaurant?.cover_image ||
-    menuHeroFallback
-  );
-}
 
 function formatPrice(value) {
   const price = Number(value);
@@ -203,8 +193,7 @@ function MenuPage() {
       });
 
       if (response.status === 401) {
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("currentUser");
+        clearAuthState();
         setCartFeedback({
           type: "auth",
           message: "Your session expired. Sign in to add this dish.",
@@ -257,33 +246,7 @@ function MenuPage() {
 
   return (
     <main className="menu-page">
-      <header className="site-header menu-site-header">
-        <Link className="brand" to="/" aria-label="Twiggy Genie home">
-          <span className="brand-mark">
-            <UtensilsCrossed size={20} strokeWidth={2.4} />
-          </span>
-          <span className="brand-name">
-            Twiggy <strong>Genie</strong>
-          </span>
-        </Link>
-        <nav className="main-nav" aria-label="Main navigation">
-          <Link to="/#categories">Explore</Link>
-          <Link to="/#restaurant-list">Restaurants</Link>
-          <Link to="/#our-promise">Why Twiggy</Link>
-        </nav>
-        <div className="header-actions">
-          <Link className="login-link" to="/login">
-            Log in
-          </Link>
-          <Link className="signup-button" to="/signup">
-            Sign up <ArrowRight size={16} />
-          </Link>
-          <Link className="cart-button" to="/cart" aria-label="Open cart">
-            <ShoppingBag size={19} />
-            <span>Cart</span>
-          </Link>
-        </div>
-      </header>
+      <SiteHeader className="menu-site-header" />
 
       <div className="menu-content">
         <Link className="menu-back-link" to="/">
@@ -329,12 +292,9 @@ function MenuPage() {
           <>
             <section className="menu-restaurant-hero">
               <div className="menu-restaurant-photo">
-                <img
-                  src={restaurantImage(restaurant)}
-                  alt={`${restaurant?.name || "Restaurant"} dining space`}
-                  onError={(event) => {
-                    event.currentTarget.style.visibility = "hidden";
-                  }}
+                <FoodImage
+                  subject={restaurant?.cuisine || restaurant?.name || ""}
+                  alt={`${restaurant?.cuisine || "Restaurant"} food`}
                 />
               </div>
               <div className="menu-restaurant-info">
@@ -426,7 +386,7 @@ function MenuPage() {
                 </div>
               ) : (
                 <div className="menu-dish-grid">
-                  {menuItems.map((dish) => {
+                  {menuItems.map((dish, index) => {
                     const allergens = getAllergens(dish.allergens);
                     const dishId = String(dish.id);
                     const quantity = quantities[dish.id] ?? "1";
@@ -438,6 +398,18 @@ function MenuPage() {
 
                     return (
                       <article className="menu-dish-card" key={dish.id}>
+                        <div className="dish-card-photo">
+                          <FoodImage
+                            className="dish-card-image"
+                            subject={[
+                              dish.name || "",
+                              restaurant?.cuisine || "",
+                            ]}
+                            alt={dish.name || "Menu dish"}
+                            fallbackIndex={index}
+                            loading="lazy"
+                          />
+                        </div>
                         <div className="dish-card-top">
                           <div className="dish-title-area">
                             <span

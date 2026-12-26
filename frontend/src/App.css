@@ -51,10 +51,12 @@
 
 .site-header {
   display: flex;
+  position: relative;
   min-height: 88px;
   align-items: center;
   justify-content: space-between;
   gap: 26px;
+  z-index: 5;
 }
 
 .brand {
@@ -114,6 +116,115 @@
 
 .header-actions {
   gap: 19px;
+}
+
+.profile-menu {
+  position: relative;
+}
+
+.profile-trigger {
+  display: inline-flex;
+  min-height: 41px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--green-deep);
+  background: var(--card);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.profile-trigger:hover,
+.profile-trigger[aria-expanded="true"] {
+  border-color: #c7d4c5;
+  background: #f2f6ef;
+}
+
+.profile-trigger-name {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 20;
+  width: min(270px, calc(100vw - 36px));
+  padding: 8px;
+  border: 1px solid #e5e9df;
+  border-radius: 15px;
+  background: #fffefa;
+  box-shadow: 0 18px 44px #203d2c1c;
+}
+
+.profile-account-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 6px;
+  padding: 12px;
+  border-bottom: 1px solid #eeeee7;
+}
+
+.profile-account-details > span {
+  color: #89948b;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profile-account-details strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+
+.profile-account-details small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+}
+
+.profile-dropdown > a,
+.profile-dropdown > button {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9px;
+  color: #40564a;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.profile-dropdown > a:hover,
+.profile-dropdown > button:hover {
+  color: var(--green-deep);
+  background: #f1f5ed;
+}
+
+.profile-dropdown > button {
+  color: #a15445;
 }
 
 .signup-button,
@@ -1016,6 +1127,24 @@
   .login-link {
     display: inline-flex;
     font-size: 10px;
+  }
+
+  .profile-trigger {
+    min-height: 37px;
+    gap: 5px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .profile-trigger-name {
+    max-width: 74px;
+  }
+
+  .profile-dropdown {
+    position: fixed;
+    top: var(--profile-dropdown-top);
+    right: var(--profile-dropdown-right);
+    width: min(250px, calc(100vw - 36px));
   }
 
   .main-nav {

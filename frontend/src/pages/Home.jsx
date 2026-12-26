@@ -11,12 +11,14 @@ import {
   Pizza,
   Salad,
   Search,
-  ShoppingBag,
   Soup,
   Star,
   UtensilsCrossed,
 } from "lucide-react";
 import { apiFetch } from "../api";
+import FoodImage from "../components/FoodImage";
+import SiteHeader from "../components/SiteHeader";
+import { getFoodImage } from "../foodImages";
 
 const categories = [
   { name: "Biryani", icon: Soup, tone: "saffron" },
@@ -27,25 +29,7 @@ const categories = [
   { name: "Desserts", icon: CakeSlice, tone: "lilac" },
 ];
 
-const restaurantPhotos = [
-  "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85",
-  "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85",
-  "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85",
-  "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1000&q=85",
-];
-
-const heroPhoto =
-  "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=90";
-
-function getRestaurantImage(restaurant, index) {
-  return (
-    restaurant.image_url ||
-    restaurant.image ||
-    restaurant.photo_url ||
-    restaurant.cover_image ||
-    restaurantPhotos[index % restaurantPhotos.length]
-  );
-}
+const restaurantPhotos = [0, 1, 2].map((index) => getFoodImage("", index));
 
 function getDeliveryEstimate(restaurant) {
   const estimate =
@@ -71,7 +55,6 @@ function RestaurantCard({ restaurant, index }) {
     restaurant.rating !== null &&
     restaurant.rating !== undefined &&
     Number.isFinite(rating);
-  const image = getRestaurantImage(restaurant, index);
   const cuisine =
     typeof restaurant.cuisine === "string" && restaurant.cuisine.trim()
       ? restaurant.cuisine
@@ -88,13 +71,11 @@ function RestaurantCard({ restaurant, index }) {
       state={{ restaurant }}
     >
       <div className="restaurant-photo">
-        <img
-          src={image}
-          alt={`${restaurant.name || "Restaurant"} dining space`}
+        <FoodImage
+          subject={restaurant.cuisine || restaurant.name || ""}
+          fallbackIndex={index}
+          alt={`${restaurant.cuisine || "Restaurant"} food`}
           loading="lazy"
-          onError={(event) => {
-            event.currentTarget.style.visibility = "hidden";
-          }}
         />
         {typeof restaurant.is_open === "boolean" && (
           <span
@@ -239,36 +220,7 @@ function Home() {
         Discover local favourites
       </div>
 
-      <header className="site-header">
-        <Link className="brand" to="/" aria-label="Twiggy Genie home">
-          <span className="brand-mark">
-            <UtensilsCrossed size={20} strokeWidth={2.4} />
-          </span>
-          <span className="brand-name">
-            Twiggy <strong>Genie</strong>
-          </span>
-        </Link>
-
-        <nav className="main-nav" aria-label="Main navigation">
-          <a href="#categories">Explore</a>
-          <a href="#restaurant-list">Restaurants</a>
-          <a href="#our-promise">Why Twiggy</a>
-        </nav>
-
-        <div className="header-actions">
-          <Link className="login-link" to="/login">
-            Log in
-          </Link>
-          <Link className="signup-button" to="/signup">
-            Sign up
-            <ArrowRight size={16} />
-          </Link>
-          <Link className="cart-button" to="/cart" aria-label="Open cart">
-            <ShoppingBag size={19} />
-            <span>Cart</span>
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="hero-section">
         <div className="hero-copy">
@@ -339,7 +291,7 @@ function Home() {
           <div className="hero-art-orbit orbit-one" />
           <div className="hero-art-orbit orbit-two" />
           <div className="hero-photo-wrap">
-            <img src={heroPhoto} alt="A fresh, colourful meal" />
+            <FoodImage subject="salad" alt="A fresh, colourful meal" />
           </div>
           <div className="hero-note">
             <span className="hero-note-icon">
@@ -502,8 +454,8 @@ function Home() {
           </a>
         </div>
         <div className="promise-visual">
-          <img
-            src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=1100&q=85"
+          <FoodImage
+            subject="salad"
             alt="A table set with a colourful meal"
             loading="lazy"
           />

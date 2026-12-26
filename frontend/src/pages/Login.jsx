@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Utensils, Mail, Lock } from "lucide-react";
 import { apiFetch } from "../api";
+import { notifyAuthChange } from "../auth";
 import "./Auth.css";
 
 function getUserIdFromToken(token) {
@@ -73,6 +74,7 @@ function Login() {
           email: email.trim(),
         }),
       );
+      notifyAuthChange();
 
       const returnTo = location.state?.from;
       navigate(

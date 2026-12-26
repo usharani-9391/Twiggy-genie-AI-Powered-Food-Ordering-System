@@ -7,9 +7,10 @@ import {
   Plus,
   ShoppingBag,
   Trash2,
-  UtensilsCrossed,
 } from "lucide-react";
 import { apiFetch } from "../api";
+import { clearAuthState } from "../auth";
+import SiteHeader from "../components/SiteHeader";
 import "./Cart.css";
 
 function getCurrentUserId() {
@@ -73,8 +74,7 @@ function CartPage() {
         );
 
         if (response.status === 401) {
-          localStorage.removeItem("access_token");
-          localStorage.removeItem("currentUser");
+          clearAuthState();
           setAuthRequired(true);
           return;
         }
@@ -149,8 +149,7 @@ function CartPage() {
       const payload = await readPayload(response);
 
       if (response.status === 401) {
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("currentUser");
+        clearAuthState();
         setAuthRequired(true);
         return;
       }
@@ -217,30 +216,7 @@ function CartPage() {
 
   return (
     <main className="cart-page">
-      <header className="site-header cart-site-header">
-        <Link className="brand" to="/" aria-label="Twiggy Genie home">
-          <span className="brand-mark">
-            <UtensilsCrossed size={20} strokeWidth={2.4} />
-          </span>
-          <span className="brand-name">
-            Twiggy <strong>Genie</strong>
-          </span>
-        </Link>
-        <nav className="main-nav" aria-label="Main navigation">
-          <Link to="/#categories">Explore</Link>
-          <Link to="/#restaurant-list">Restaurants</Link>
-          <Link to="/#our-promise">Why Twiggy</Link>
-        </nav>
-        <div className="header-actions">
-          <Link className="login-link" to="/profile">
-            Account
-          </Link>
-          <Link className="cart-button" to="/cart" aria-current="page">
-            <ShoppingBag size={19} />
-            <span>Cart</span>
-          </Link>
-        </div>
-      </header>
+      <SiteHeader className="cart-site-header" />
 
       <div className="cart-content">
         <Link className="cart-back-link" to="/">
